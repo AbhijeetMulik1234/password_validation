@@ -1,0 +1,44 @@
+<h2>User Form</h2>
+<form [formGroup]="UserForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email" />
+    <div
+      class="error"
+      *ngIf="
+        UserForm.get('email')?.touched &&
+        UserForm.get('email')?.hasError('required')
+      "
+    >
+      Email Id required
+    </div>
+  </div>
+  <div>
+    <label>Password:</label>
+    <input type="password" formControlName="password" />
+    <div
+      class="error"
+      *ngIf="
+        UserForm.get('password')?.touched &&
+        UserForm.get('password')?.hasError('required')
+      "
+    >
+      password is required
+    </div>
+  </div>
+  <div>
+    <label> Confirm Password:</label>
+    <input type="text" formControlName="confirmpassword" />
+    <div
+      class="error"
+      *ngIf="
+        UserForm.get('confirmpassword')?.touched &&
+        UserForm.get('confirmpassword')?.hasError('passwordMismatch')
+      "
+    >
+      Passwords do not match.
+    </div>
+  </div>
+
+  <button type="submit">Register</button>
+</form>
